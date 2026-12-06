@@ -1,0 +1,22 @@
+{% assign card_work = include.work %}
+{% assign category_label = 'その他' %}
+{% case card_work.category %}
+{% when 'novel' %}{% assign category_label = '小説' %}
+{% when 'game' %}{% assign category_label = 'ゲーム' %}
+{% when 'illustration' %}{% assign category_label = 'イラスト' %}
+{% endcase %}
+{% assign card_cover = card_work.cover | default: '/assets/images/sample-other.png' %}
+<article class="work-card {{ include.card_class }}" data-title="{{ card_work.title | escape }}">
+<a href="{{ card_work.url | relative_url }}" class="work-card-link">
+<div class="card-image-wrap{% if card_work.category == 'game' %} character-cover{% endif %}">
+<img src="{{ card_cover | relative_url }}" alt="" loading="lazy" width="400" height="300" />
+<span class="card-open" aria-hidden="true">{% if card_work.category == 'game' %}遊んでみる{% else %}作品を見る{% endif %}<span>↗</span></span>
+</div>
+<div class="card-body">
+<div class="card-meta"><span class="type-badge {{ card_work.category }}">{{ category_label }}</span>{% if card_work.date %}<time datetime="{{ card_work.date | date_to_xmlschema }}">{{ card_work.date | date: '%Y.%m.%d' }}</time>{% endif %}</div>
+<h3>{{ card_work.title | escape }}</h3>
+{% if card_work.description %}<p>{{ card_work.description | escape }}</p>{% endif %}
+</div>
+</a>
+</article>
+
