@@ -1,5 +1,5 @@
 title: Lazulite
-description: 小説、イラスト、動画、その他の創作をまとめて置いておく場所。
+description: 物語と、小さな遊びを紡ぐ場所。小説・ゲーム・イラストを集めた個人の創作サイト、Lazulite。
 lang: ja
 url: https://lazulite-ouka.github.io
 baseurl: ""
@@ -17,3 +17,4 @@ defaults:
       type: works
     values:
       layout: work
+
