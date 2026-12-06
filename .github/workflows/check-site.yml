@@ -1,0 +1,30 @@
+name: Check site
+on:
+  pull_request:
+  push:
+    branches:
+      - codex/lazulite-pixel-home
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check homepage JavaScript
+        run: node --check assets/js/home.js
+      - name: Build with GitHub Pages Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+          future: true
+      - name: Check built links and assets
+        run: node scripts/verify-site.mjs
+      - name: Upload review build
+        uses: actions/upload-artifact@v4
+        with:
+          name: lazulite-preview
+          path: _site/
+          retention-days: 14
+
