@@ -10,9 +10,8 @@
 <title>{{ site.title }}</title>
 <meta name="description" content="{{ site.description | escape }}" />
 <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml" />
-<link rel="stylesheet" href="{{ '/assets/css/home.css?v=20261211' | relative_url }}" />
+<link rel="stylesheet" href="{{ '/assets/css/home.css?v=20261211-series' | relative_url }}" />
 <link rel="preload" as="image" href="{{ '/assets/images/lazulite-hero-night.png' | relative_url }}" />
-<script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">本文へ移動</a>
@@ -35,15 +34,15 @@
 </div>
 </section>
 <div class="content-shell">
-<nav id="works" class="category-nav" aria-label="作品の種類">
-{% assign category_specs = 'novel:小説:物語を読む:book,game:ゲーム:遊べる作品:game,illustration:イラスト:絵のギャラリー:palette' | split: ',' %}
+<nav id="works" class="category-nav" aria-label="作品シリーズ">
+{% assign category_specs = 'nocturne:剣と花束のノクターン:本編・幼少期小話・登場人物紹介・シャティの日記:book,kotoha:コトハの調合手帖:小説・ブラウザゲーム・薬房の商品札・買い物メモ:crystal,sugar:真実には砂糖をひとさじ:作品紹介・小説など:star,other:その他:二次創作など:palette' | split: ',' %}
 {% for spec in category_specs %}
 {% assign parts = spec | split: ':' %}
-{% assign category_works = works | where: 'category', parts[0] %}
+{% assign category_works = works | where: 'series', parts[0] %}
 {% if category_works.size > 0 %}
 <a class="category-tile" href="#{{ parts[0] }}"><svg class="category-icon" aria-hidden="true"><use href="#icon-{{ parts[3] }}" /></svg><span><strong>{{ parts[1] }}</strong><span class="category-caption">{{ parts[2] }}</span></span><span class="category-arrow" aria-hidden="true">›</span></a>
 {% else %}
-<span class="category-tile upcoming"><svg class="category-icon" aria-hidden="true"><use href="#icon-{{ parts[3] }}" /></svg><span><strong>{{ parts[1] }}</strong><span class="category-caption">少しずつ準備中</span></span><span class="upcoming-label">準備中</span></span>
+<span class="category-tile upcoming"><svg class="category-icon" aria-hidden="true"><use href="#icon-{{ parts[3] }}" /></svg><span><strong>{{ parts[1] }}</strong><span class="category-caption">{{ parts[2] }}</span></span><span class="upcoming-label">準備中</span></span>
 {% endif %}
 {% endfor %}
 </nav>
@@ -55,25 +54,15 @@
 </section>
 {% endif %}
 <div class="archive">
-{% assign groups = 'game:ゲーム:小さな会話や遊びを、気の向くままに。:game,novel:小説:物語の世界へ、ようこそ。:book,illustration:イラスト:描いた景色や人物を集めて。:palette,other:その他:かたちになった、いろいろなもの。:crystal' | split: ',' %}
+{% assign groups = category_specs %}
 {% for group in groups %}
 {% assign parts = group | split: ':' %}
-{% assign group_works = works | where: 'category', parts[0] %}
+{% assign group_works = works | where: 'series', parts[0] %}
 {% if group_works.size > 0 %}
 <section id="{{ parts[0] }}" class="work-section archive-section" aria-labelledby="{{ parts[0] }}-title">
 <div class="section-heading"><svg class="heading-icon" aria-hidden="true"><use href="#icon-{{ parts[3] }}" /></svg><h2 id="{{ parts[0] }}-title">{{ parts[1] }}</h2><span class="heading-line" aria-hidden="true"><svg><use href="#icon-star" /></svg></span><span class="section-english" aria-hidden="true">THE COLLECTION</span></div>
 <p class="section-intro">{{ parts[2] }}</p>
-{% if parts[0] == 'game' %}
-<div class="filter-bar" aria-label="登場人物で絞り込み" hidden>
-<button type="button" class="filter-button" data-filter="all" aria-pressed="true" aria-controls="game-grid">すべて</button>
-<button type="button" class="filter-button" data-filter="セレス" aria-pressed="false" aria-controls="game-grid">セレス</button>
-<button type="button" class="filter-button" data-filter="セラ" aria-pressed="false" aria-controls="game-grid">セラ</button>
-</div>
-{% endif %}
 <div class="works-grid" id="{{ parts[0] }}-grid">{% for work in group_works %}{% include work-card.html work=work card_class='archive-card' %}{% endfor %}</div>
-{% if parts[0] == 'game' %}
-<div class="archive-controls" hidden><p class="result-count" role="status" aria-live="polite" aria-atomic="true"></p><button class="more-button" type="button" aria-controls="game-grid">もっと見る <span aria-hidden="true">＋</span></button></div>
-{% endif %}
 </section>
 {% endif %}
 {% endfor %}
