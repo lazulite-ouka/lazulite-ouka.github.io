@@ -17,4 +17,5 @@ defaults:
       type: works
     values:
       layout: work
+      series: other
 
