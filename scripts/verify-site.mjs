@@ -16,6 +16,9 @@ for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
   }
 }
 assert(html.includes('紅竜'),'Missing dragon alternative text');
-assert(html.includes('aria-live="polite"'),'Missing filter announcement');
+assert(html.includes('星空'),'Missing starry-sky alternative text');
+assert(html.includes('真実には砂糖をひとさじ'),'Missing series title');
+assert(!/href="[^"]*\/works\/day\d+\//.test(html),'Legacy mini game linked from homepage');
+if (html.includes('id="game-grid"')) assert(html.includes('aria-live="polite"'),'Missing filter announcement');
 console.log('Homepage: rendered templates, unique IDs, internal links and assets verified.');
 
