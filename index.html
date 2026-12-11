@@ -10,13 +10,13 @@
 <meta name="description" content="{{ site.description | escape }}" />
 <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml" />
 <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}" />
-<link rel="preload" as="image" href="{{ '/assets/images/lazulite-hero.png' | relative_url }}" />
+<link rel="preload" as="image" href="{{ '/assets/images/lazulite-hero-night.png' | relative_url }}" />
 <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">本文へ移動</a>
 {% include pixel-icons.svg %}
-{% assign works = site.works | sort: 'date' | reverse %}
+{% assign works = site.works | where_exp: 'work', 'work.listed != false' | sort: 'date' | reverse %}
 <header class="site-header">
 <div class="header-inner">
 <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Lazulite ホーム">Lazulite<svg aria-hidden="true"><use href="#icon-star" /></svg></a>
@@ -25,13 +25,13 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-<img class="hero-art" src="{{ '/assets/images/lazulite-hero.png' | relative_url }}" width="1536" height="1024" fetchpriority="high" alt="開いた本の上に広がる、青い屋根の書店と薬房。遠くの空を紅竜が飛んでいるドット絵。" />
+<img class="hero-art" src="{{ '/assets/images/lazulite-hero-night.png' | relative_url }}" width="1536" height="1024" fetchpriority="high" alt="開いた本の上に広がる、あたたかな灯りの書店と薬房。星空を遠くの紅竜が飛んでいるドット絵。" />
 <div class="hero-copy">
 <p class="hero-intro">物語と、小さな遊びを紡ぐ場所。</p>
 <span class="hero-rule" aria-hidden="true"><svg><use href="#icon-star" /></svg></span>
 <h1 id="hero-title">Lazulite</h1>
 <p class="hero-subtitle">小説・ゲーム・イラストの創作置き場</p>
-<a class="hero-link" href="#latest">作品をのぞいてみる <span aria-hidden="true">↓</span></a>
+<a class="hero-link" href="#works">物語の世界へ <span aria-hidden="true">↓</span></a>
 </div>
 <span class="hero-footnote" aria-hidden="true">A LITTLE WORLD OF STORIES</span>
 </section>
@@ -56,6 +56,13 @@
 </section>
 {% endif %}
 <div id="works" class="archive">
+<section class="story-section" aria-labelledby="stories-title">
+<div class="section-heading"><svg class="heading-icon" aria-hidden="true"><use href="#icon-book" /></svg><h2 id="stories-title">物語の世界</h2><span class="heading-line" aria-hidden="true"><svg><use href="#icon-star" /></svg></span><span class="section-english" aria-hidden="true">STORY WORLDS</span></div>
+<article class="story-card" aria-labelledby="sugar-title">
+<div class="story-art" aria-hidden="true"><svg class="story-book"><use href="#icon-book" /></svg><svg class="story-star star-one"><use href="#icon-star" /></svg><svg class="story-star star-two"><use href="#icon-star" /></svg><svg class="story-star star-three"><use href="#icon-star" /></svg></div>
+<div class="story-copy"><span class="story-status">制作中</span><p class="story-kicker">セレスとセラの物語</p><h3 id="sugar-title">真実には砂糖をひとさじ</h3><p class="story-description">セレスとセラの物語を、少しずつ準備しています。</p></div>
+</article>
+</section>
 {% assign groups = 'game:ゲーム:小さな会話や遊びを、気の向くままに。:game,novel:小説:物語の世界へ、ようこそ。:book,illustration:イラスト:描いた景色や人物を集めて。:palette,other:その他:かたちになった、いろいろなもの。:crystal' | split: ',' %}
 {% for group in groups %}
 {% assign parts = group | split: ':' %}
