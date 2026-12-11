@@ -372,3 +372,6 @@ h1 {
     font-size: 2rem;
   }
 }
+
+.type-badge.game { background: #f7eedf; color: #806a3d; }
+
